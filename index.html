@@ -1,0 +1,535 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I LOVE U</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background: #050505;
+}
+
+/* MAIN BACKGROUND */
+
+.scene {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(ellipse at center, #171014 0%, #090708 48%, #000 100%);
+    overflow: hidden;
+}
+
+/* HORIZONTAL HEART LETTERS */
+
+.letter-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(5px, 1.3vw, 17px);
+    width: max-content;
+    max-width: 100%;
+    z-index: 10;
+}
+
+.letter {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(7, 1fr);
+    gap: 1px;
+}
+
+.pixel {
+    width: clamp(5px, 1.55vw, 17px);
+    height: clamp(5px, 1.55vw, 17px);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.heart {
+    position: relative;
+    width: 65%;
+    height: 65%;
+    background: #ed1738;
+    transform: rotate(-45deg);
+    animation: heartbeat 1.8s ease-in-out infinite;
+    box-shadow: 0 0 7px #f50038aa;
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #ed1738;
+    border-radius: 50%;
+}
+
+.heart::before {
+    top: -50%;
+    left: 0;
+}
+
+.heart::after {
+    left: 50%;
+    top: 0;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: rotate(-45deg) scale(1);
+        opacity: .85;
+    }
+
+    50% {
+        transform: rotate(-45deg) scale(1.22);
+        opacity: 1;
+    }
+}
+
+/* BALLOONS */
+
+.balloon {
+    position: absolute;
+    bottom: -130px;
+    width: var(--size);
+    height: calc(var(--size) * 1.25);
+    border-radius: 50% 50% 45% 45%;
+    animation: floatBalloon var(--duration) linear infinite;
+    animation-delay: var(--delay);
+    opacity: 0;
+    z-index: 2;
+}
+
+.balloon.pink {
+    background: radial-gradient(
+        circle at 30% 25%,
+        #ffe2ec,
+        #ff9bbd 45%,
+        #d94c83
+    );
+    box-shadow: inset -7px -8px 12px #9e315055,
+                0 0 12px #ff8fb355;
+}
+
+.balloon.yellow {
+    background: radial-gradient(
+        circle at 30% 25%,
+        #fff8cf,
+        #ffdf72 45%,
+        #dba52f
+    );
+    box-shadow: inset -7px -8px 12px #a77a2455,
+                0 0 12px #ffdb7055;
+}
+
+.balloon::before {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-bottom: 8px solid var(--balloon-color);
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%) rotate(180deg);
+}
+
+.balloon::after {
+    content: "";
+    position: absolute;
+    width: 1px;
+    height: 55px;
+    background: #b9a5a5;
+    left: 50%;
+    top: 100%;
+    opacity: .6;
+}
+
+@keyframes floatBalloon {
+    0% {
+        transform: translate(0, 0) rotate(-8deg);
+        opacity: 0;
+    }
+
+    12% {
+        opacity: .95;
+    }
+
+    50% {
+        transform: translate(30px, -55vh) rotate(8deg);
+    }
+
+    100% {
+        transform: translate(-20px, -125vh) rotate(-8deg);
+        opacity: 0;
+    }
+}
+
+/* FLOATING CANDLES */
+
+.candle {
+    position: absolute;
+    bottom: -60px;
+    width: 7px;
+    height: 25px;
+    border-radius: 3px;
+    background: linear-gradient(
+        90deg,
+        #d6a9a9,
+        #fff1d8,
+        #c78f92
+    );
+    box-shadow: 0 0 9px #ffe3a255;
+    animation: floatCandle var(--duration) linear infinite;
+    animation-delay: var(--delay);
+    z-index: 4;
+    opacity: 0;
+}
+
+.flame {
+    position: absolute;
+    width: 7px;
+    height: 12px;
+    top: -13px;
+    left: 0;
+    background: #ffd76b;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    box-shadow: 0 0 10px #ffbc46,
+                0 0 20px #ff9d37;
+    animation: flicker .5s infinite alternate;
+}
+
+@keyframes flicker {
+    from {
+        transform: rotate(-45deg) scale(.85);
+    }
+    to {
+        transform: rotate(-35deg) scale(1.15);
+    }
+}
+
+@keyframes floatCandle {
+    0% {
+        transform: translateY(0) rotate(-10deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: .9;
+    }
+
+    50% {
+        transform: translateY(-50vh) rotate(10deg);
+    }
+
+    100% {
+        transform: translateY(-115vh) rotate(-10deg);
+        opacity: 0;
+    }
+}
+
+/* SUBTLE LIGHT PARTICLES */
+
+.particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: #ffb6cb;
+    box-shadow: 0 0 8px #ffb6cb;
+    animation: twinkle var(--duration) infinite ease-in-out;
+    animation-delay: var(--delay);
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: .1;
+        transform: scale(.5);
+    }
+
+    50% {
+        opacity: .9;
+        transform: scale(1.8);
+    }
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+    .letter-container {
+        gap: 4px;
+    }
+
+    .pixel {
+        width: clamp(4px, 1.65vw, 9px);
+        height: clamp(4px, 1.65vw, 9px);
+    }
+
+    .heart {
+        width: 65%;
+        height: 65%;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+
+    <!-- HEART LETTERS -->
+    <div class="letter-container" id="letters"></div>
+
+</div>
+
+<script>
+
+/* LETTER SHAPES */
+
+const patterns = {
+
+    I: [
+        "11111",
+        "00100",
+        "00100",
+        "00100",
+        "00100",
+        "00100",
+        "11111"
+    ],
+
+    L: [
+        "10000",
+        "10000",
+        "10000",
+        "10000",
+        "10000",
+        "10000",
+        "11111"
+    ],
+
+    O: [
+        "01110",
+        "10001",
+        "10001",
+        "10001",
+        "10001",
+        "10001",
+        "01110"
+    ],
+
+    V: [
+        "10001",
+        "10001",
+        "10001",
+        "10001",
+        "10001",
+        "01010",
+        "00100"
+    ],
+
+    E: [
+        "11111",
+        "10000",
+        "10000",
+        "11110",
+        "10000",
+        "10000",
+        "11111"
+    ],
+
+    U: [
+        "10001",
+        "10001",
+        "10001",
+        "10001",
+        "10001",
+        "10001",
+        "01110"
+    ]
+
+};
+
+/* GENERATE HEART LETTERS */
+
+const letterContainer = document.getElementById("letters");
+
+function createLetter(character) {
+
+    const letter = document.createElement("div");
+    letter.className = "letter";
+
+    patterns[character].forEach((row, rowIndex) => {
+
+        [...row].forEach((cell, colIndex) => {
+
+            const pixel = document.createElement("div");
+            pixel.className = "pixel";
+
+            if (cell === "1") {
+
+                const heart = document.createElement("div");
+                heart.className = "heart";
+
+                heart.style.animationDelay =
+                    `${(rowIndex * 5 + colIndex) * 0.035}s`;
+
+                pixel.appendChild(heart);
+
+            }
+
+            letter.appendChild(pixel);
+
+        });
+
+    });
+
+    return letter;
+}
+
+/* I LOVE U IN ONE HORIZONTAL LINE */
+
+"I LOVE U".split("").forEach(character => {
+
+    if (character === " ") {
+
+        const space = document.createElement("div");
+        space.style.width = "clamp(5px, 1.3vw, 17px)";
+        letterContainer.appendChild(space);
+
+    } else {
+
+        letterContainer.appendChild(createLetter(character));
+
+    }
+
+});
+
+/* BALLOONS */
+
+function createBalloon() {
+
+    const balloon = document.createElement("div");
+
+    const isPink = Math.random() > 0.5;
+
+    balloon.className =
+        "balloon " + (isPink ? "pink" : "yellow");
+
+    const size = 22 + Math.random() * 27;
+
+    balloon.style.setProperty("--size", size + "px");
+    balloon.style.setProperty(
+        "--duration",
+        (10 + Math.random() * 12) + "s"
+    );
+
+    balloon.style.setProperty(
+        "--delay",
+        (-Math.random() * 20) + "s"
+    );
+
+    balloon.style.left = Math.random() * 100 + "%";
+
+    balloon.style.setProperty(
+        "--balloon-color",
+        isPink ? "#e878a0" : "#e2b94b"
+    );
+
+    document.querySelector(".scene").appendChild(balloon);
+
+}
+
+for (let i = 0; i < 35; i++) {
+    createBalloon();
+}
+
+/* FLOATING CANDLES */
+
+function createCandle() {
+
+    const candle = document.createElement("div");
+
+    candle.className = "candle";
+
+    const flame = document.createElement("div");
+    flame.className = "flame";
+
+    candle.appendChild(flame);
+
+    candle.style.left = Math.random() * 100 + "%";
+
+    candle.style.setProperty(
+        "--duration",
+        (9 + Math.random() * 9) + "s"
+    );
+
+    candle.style.setProperty(
+        "--delay",
+        (-Math.random() * 15) + "s"
+    );
+
+    document.querySelector(".scene").appendChild(candle);
+
+}
+
+for (let i = 0; i < 12; i++) {
+    createCandle();
+}
+
+/* SUBTLE PARTICLES */
+
+function createParticle() {
+
+    const particle = document.createElement("div");
+
+    particle.className = "particle";
+
+    particle.style.left = Math.random() * 100 + "%";
+    particle.style.top = Math.random() * 100 + "%";
+
+    particle.style.setProperty(
+        "--duration",
+        (2 + Math.random() * 4) + "s"
+    );
+
+    particle.style.setProperty(
+        "--delay",
+        (-Math.random() * 5) + "s"
+    );
+
+    document.querySelector(".scene").appendChild(particle);
+
+}
+
+for (let i = 0; i < 45; i++) {
+    createParticle();
+}
+
+</script>
+
+</body>
+</html>
